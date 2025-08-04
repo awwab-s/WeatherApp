@@ -17,7 +17,7 @@ const weatherSummaryImage = document.querySelector('.weather-summary-image');
 
 const forecastItemsContainer = document.querySelector('.forecast-container');
 
-const API_KEY = 'c4f37e188fd1f53edf6813bddbb1131d';
+// const API_KEY = '';
 
 searchButton.addEventListener('click', () => {
   if (cityInput.value.trim() != '') {
@@ -38,8 +38,9 @@ cityInput.addEventListener('keypress', (event) => {
 });
 
 async function fetchWeatherData(endPoint, city) {
-  const apiURL = `https://api.openweathermap.org/data/2.5/${endPoint}?q=${city}&appid=${API_KEY}&units=metric`;
-  const response = await fetch(apiURL);
+  // const apiURL = `https://api.openweathermap.org/data/2.5/${endPoint}?q=${city}&appid=${API_KEY}&units=metric`;
+  // const response = await fetch(apiURL);
+  const response = await fetch(`/api/weather?endPoint=${endPoint}&city=${city}`);
   
   return response.json();
 }
